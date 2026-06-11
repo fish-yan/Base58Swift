@@ -89,4 +89,19 @@ class Base58SwiftTests: XCTestCase {
   public func testBase58CheckDecodingWithInvalidChecksum() {
     XCTAssertNil(Base58.base58CheckDecode("tz1Y3qqTg9HdrzZGbEjiCPmwuZ7fWVxpPtrW"))
   }
+    
+  public func testBase58ZeroPaddingEncode() {
+        let inputData: [UInt8] = [0x00,0xcb, 0x27, 0x62, 0x32, 0xe1]
+      let output = Base58.base58Encode(inputData)
+        let expectedOutput = "1PvNJ12G"
+      XCTAssertEqual(output, expectedOutput)
+    }
+    
+    public func testBase58ZeroPaddingDecode() {
+        let inputString = "1PvNJ12G"
+        let expectedOutputData: [UInt8] = [0x00,0xcb, 0x27, 0x62, 0x32, 0xe1]
+        
+        let outputData = Base58.base58Decode(inputString)
+        XCTAssertEqual(outputData, expectedOutputData)
+    }
 }
